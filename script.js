@@ -487,66 +487,14 @@ function deleteParcel() {
     }
 }
 
+// CONNECTED TO tracking.html
 function trackParcel() {
-    if (!db) return;
     const id = document.getElementById("searchId").value.trim().toUpperCase();
-    const rb = document.getElementById("resultBox");
     if (!id) {
         alert("Please enter a valid tracking number.");
         return;
     }
-
-    rb.style.display = "block";
-    rb.innerHTML = '<div style="padding:18px; font-size:0.9rem; color:#475569; font-weight:600;">Retrieving shipment status from global network...</div>';
-
-    db.ref("ak_express_parcels/" + id).once("value").then(function(snap) {
-        if (snap.exists()) {
-            const d = snap.val() || {};
-            let th = "";
-            if (Array.isArray(d.timeline)) {
-                th = '<div class="history-section"><div class="history-title">All Shipment Updates</div><div class="timeline">';
-                d.timeline.forEach(function(item) {
-                    th += '<div class="timeline-item"><div class="t-time">' + new Date(item.updatedAt).toLocaleString() + '</div><div class="t-status">' + item.status + '</div></div>';
-                });
-                th += "</div></div>";
-            }
-
-            const isDelivered = d.status && String(d.status).toLowerCase().includes("delivered");
-            const progressHtml = isDelivered ? "" : `
-                <div class="progress-track">
-                    <div class="p-step"><div class="p-bar"></div>Shipment Active</div>
-                </div>
-            `;
-
-            rb.innerHTML = `
-                <div class="result-panel">
-                    <div class="result-header">
-                        <div class="waybill-badge">Tracking Code<strong>${id}</strong></div>
-                        <div class="status-pill">${d.status}</div>
-                    </div>
-                    ${progressHtml}
-                    <div class="meta-grid">
-                        <div class="meta-cell"><span>Origin Service Area</span><strong>${d.origin || "Lahore, Pakistan"}</strong></div>
-                        <div class="meta-cell"><span>Destination Service Area</span><strong>${d.destination || "International"}</strong></div>
-                        <div class="meta-cell"><span>Consignee</span><strong>${d.receiverName}</strong></div>
-                        <div class="meta-cell"><span>Service Product</span><strong>${d.serviceType || "EXPRESS WORLDWIDE"}</strong></div>
-                        <div class="meta-cell"><span>Pieces / Weight</span><strong>${d.weightPieces || "1 Piece"}</strong></div>
-                        <div class="meta-cell"><span>Last Updated</span><strong>${new Date(d.updatedAt).toLocaleDateString()}</strong></div>
-                    </div>
-                    ${th}
-                </div>
-            `;
-        } else {
-            rb.innerHTML = `
-                <div class="result-panel" style="padding:20px; border-left: 4px solid #dc2626;">
-                    <strong style="color:#dc2626; font-size:0.95rem;">No result found for tracking number: ${id}</strong>
-                    <p style="margin:6px 0 0 0; font-size:0.85rem; color:#475569;">Please check the waybill number entered and try again.</p>
-                </div>
-            `;
-        }
-    }).catch(function(err) {
-        rb.innerHTML = '<div class="result-panel" style="padding:16px; color:#dc2626;">System Error: ' + err.message + '</div>';
-    });
+    window.location.href = "tracking.html?id=" + encodeURIComponent(id);
 }
 
 document.addEventListener("DOMContentLoaded", function() {
