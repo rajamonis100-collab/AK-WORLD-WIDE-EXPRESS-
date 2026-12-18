@@ -8,9 +8,10 @@
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="apple-touch-icon" href="logo.jpg">
 
-    <!-- Firebase Compat SDKs -->
+    <!-- Firebase Compat SDKs (Classic Script - No Module Issues) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 
     <!-- Strict Security: Disable Right Click & Inspect Shortcuts -->
     <script>
@@ -28,33 +29,74 @@
 </head>
 <body>
 
-    <!-- Top Navigation -->
+    <!-- Clean Navigation Header with 3-Line Hamburger Menu -->
     <header class="top-nav">
         <div class="nav-inner">
-            <a href="index.html" style="color:#ffffff; text-decoration:none; font-weight:800; font-size:1.05rem; letter-spacing:0.3px;">
-                AK Worldwide Express
-            </a>
-            <a href="index.html" class="back-home-btn">Back to Home</a>
+            <!-- 3-Line Hamburger Menu Button -->
+            <button type="button" id="menuToggleBtn" class="menu-toggle" title="Menu" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="dropdownMenu" class="dropdown-menu">
+                <a href="index.html" id="navHomeBtn">Home</a>
+                <a href="javascript:void(0);" id="navTermsBtn">Terms & Conditions</a>
+                <a href="javascript:void(0);" id="navPolicyBtn">Privacy Policies</a>
+                <a href="javascript:void(0);" id="navLoginBtn">Login</a>
+            </div>
         </div>
     </header>
 
-    <!-- Main Tracking Result Container -->
-    <main class="main-container" style="margin-top: 28px;">
-        <section class="tracking-hero-card">
+    <!-- Full-Width Hero Video Banner -->
+    <div class="hero-section">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="banner.mp4" type="video/mp4">
+        </video>
+        <div class="hero-gradient"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+
+        <!-- Staff Operations Portal (Hidden by default) -->
+        <section id="staffModalCard" class="staff-card" style="display:none;">
             <div class="route-header">
-                <h2>Shipment Tracking Details</h2>
-                <a href="index.html" class="back-home-btn">Back to Home</a>
+                <h2 style="border:none; padding:0; margin:0;">Operations & Dispatch Control</h2>
+                <button type="button" id="closeStaffBtn" class="back-home-btn">Close</button>
             </div>
-
-            <!-- Track Another Shipment Search Bar -->
-            <div class="track-input-group" style="margin-bottom: 18px;">
-                <input type="text" id="searchId" placeholder="Enter another tracking number(s)">
-                <button type="button" id="trackSubmitBtn">Track</button>
-            </div>
-
-            <!-- Dynamic Tracking Output -->
-            <div id="resultBox"></div>
+            <div id="portalBody"></div>
         </section>
+
+        <!-- Dedicated Sub-Page View (Terms / Policy) -->
+        <section id="routePageCard" class="route-page-card">
+            <div class="route-header">
+                <h2 id="routePageTitle">Terms & Conditions</h2>
+                <button type="button" id="backTrackingBtn" class="back-home-btn">Back to Tracking</button>
+            </div>
+            <div id="routePageContent"></div>
+        </section>
+
+        <!-- Primary Tracking Result View -->
+        <div id="trackingMainView">
+            <section class="tracking-hero-card">
+                <div class="route-header">
+                    <h2 style="border:none; padding:0; margin:0;">Shipment Tracking Details</h2>
+                    <a href="index.html" class="back-home-btn">Back to Home</a>
+                </div>
+
+                <!-- Track Another Shipment Search Bar -->
+                <div class="track-input-group" style="margin-bottom: 18px;">
+                    <input type="text" id="searchId" placeholder="Enter another tracking number(s)">
+                    <button type="button" id="trackSubmitBtn">Track</button>
+                </div>
+
+                <!-- Dynamic Tracking Output -->
+                <div id="resultBox"></div>
+            </section>
+        </div>
+
     </main>
 
     <!-- Corporate Footer -->
@@ -62,6 +104,8 @@
         <div class="footer-inner">
             <div class="footer-links">
                 <a href="index.html">Home</a>
+                <a href="javascript:void(0);" id="footTermsBtn">Terms & Conditions</a>
+                <a href="javascript:void(0);" id="footPolicyBtn">Privacy & Shipping Policies</a>
             </div>
             <div>2026 AK Worldwide Express. All rights reserved.</div>
         </div>
