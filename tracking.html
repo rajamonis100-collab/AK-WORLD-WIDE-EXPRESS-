@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Tracking Result | AK Worldwide Express</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+    <!-- Strict Security: Disable Right Click & Inspect Shortcuts -->
+    <script>
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+        document.addEventListener('keydown', function(e) {
+            const k = (e.key || '').toLowerCase();
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k)) || (e.ctrlKey && ['u', 's'].includes(k))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <div class="nav-inner">
+            <a href="index.html" style="color:#ffffff; text-decoration:none; font-weight:800; font-size:1.05rem; letter-spacing:0.3px;">
+                AK Worldwide Express
+            </a>
+            <a href="index.html" class="back-home-btn">Back to Home</a>
+        </div>
+    </header>
+
+    <!-- Main Tracking Result Container -->
+    <main class="main-container" style="margin-top: 28px;">
+        <section class="tracking-hero-card">
+            <div class="route-header">
+                <h2>Shipment Tracking Details</h2>
+                <a href="index.html" class="back-home-btn">Back to Home</a>
+            </div>
+
+            <!-- Track Another Shipment Search Bar -->
+            <div class="track-input-group" style="margin-bottom: 18px;">
+                <input type="text" id="searchId" placeholder="Enter another tracking number(s)">
+                <button type="button" id="trackSubmitBtn">Track</button>
+            </div>
+
+            <!-- Dynamic Tracking Output -->
+            <div id="resultBox"></div>
+        </section>
+    </main>
+
+    <!-- Corporate Footer -->
+    <footer class="corp-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+            </div>
+            <div>2026 AK Worldwide Express. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="tracking.js"></script>
+</body>
+</html>
